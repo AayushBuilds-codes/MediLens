@@ -14,7 +14,6 @@ interface AuthContextValue {
   user: UserProfile | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  loginWithGoogle: (idToken: string) => Promise<void>;
   loginWithFirebase: (idToken: string) => Promise<void>;
   register: (fullName: string, email: string, password: string, language: string) => Promise<void>;
   logout: () => Promise<void>;
@@ -57,13 +56,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     await refreshProfile();
   };
 
-  const loginWithGoogle = async (idToken: string) => {
-    const { data } = await api.post("/auth/google", { id_token: idToken });
-    localStorage.setItem("medilens_access_token", data.access_token);
-    localStorage.setItem("medilens_refresh_token", data.refresh_token);
-    await refreshProfile();
-  };
-
   const loginWithFirebase = async (idToken: string) => {
     const { data } = await api.post("/auth/firebase", { id_token: idToken });
     localStorage.setItem("medilens_access_token", data.access_token);
@@ -93,7 +85,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, loginWithGoogle, loginWithFirebase, register, logout, refreshProfile }}>
+    <AuthContext.Provider value={{ user, loading, login, loginWithFirebase, register, logout, refreshProfile }}>
       {children}
     </AuthContext.Provider>
   );

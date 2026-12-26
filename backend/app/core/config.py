@@ -66,8 +66,7 @@ class Settings(BaseSettings):
     LOCAL_STORAGE_PATH: str = str(ROOT_DIR / "storage")
     MAX_UPLOAD_SIZE_MB: int = 20
 
-    # Google / Firebase OAuth Sign-In (optional)
-    GOOGLE_CLIENT_ID: str = ""
+    # Firebase Authentication (Google Sign-In)
     FIREBASE_PROJECT_ID: str = ""
     FIREBASE_WEB_API_KEY: str = ""
 
