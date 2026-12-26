@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Stethoscope } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
+import logoImg from "../assets/medilens-logo.jpg";
 import { GoogleSignInButton } from "../components/GoogleSignInButton";
+import { ThemeSwitcher } from "../components/ThemeSwitcher";
+import { useAuth } from "../context/AuthContext";
 
 export const LoginPage: React.FC = () => {
   const { login } = useAuth();
@@ -27,19 +28,20 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="mb-6 flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white">
-            <Stethoscope className="h-5 w-5" />
-          </div>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[var(--bg)] px-4 py-10 text-[var(--ink)]">
+      <div className="mb-5">
+        <ThemeSwitcher />
+      </div>
+      <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 shadow-sm">
+        <div className="mb-6 flex items-center gap-3">
+          <img src={logoImg} alt="MediLens logo" className="h-10 w-10 rounded-xl object-cover shadow-sm" />
           <div>
-            <h1 className="text-xl font-bold">Sign in to MediLens</h1>
-            <p className="text-xs text-slate-500">Access your private health records</p>
+            <h1 className="font-display text-xl font-bold">Sign in to MediLens</h1>
+            <p className="text-xs text-[var(--muted)]">Access your private health records</p>
           </div>
         </div>
         {error && (
-          <div className="mb-4 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+          <div className="mb-4 rounded-xl bg-rose-500/12 px-3 py-2 text-sm text-rose-600 dark:text-rose-400">
             {error}
           </div>
         )}
@@ -51,7 +53,7 @@ export const LoginPage: React.FC = () => {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
             />
           </div>
           <div>
@@ -61,26 +63,26 @@ export const LoginPage: React.FC = () => {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
             />
           </div>
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-lg bg-teal-600 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-60"
+            className="w-full rounded-xl bg-[var(--accent)] py-2.5 text-sm font-semibold text-[var(--accent-fg)] transition hover:bg-[var(--accent-hover)] disabled:opacity-60"
           >
             {busy ? "Signing in..." : "Sign in"}
           </button>
         </form>
         <div className="my-5 flex items-center gap-3">
-          <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
-          <span className="text-xs uppercase text-slate-400">or</span>
-          <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+          <div className="h-px flex-1 bg-[var(--border)]" />
+          <span className="text-xs uppercase text-[var(--muted)]">or</span>
+          <div className="h-px flex-1 bg-[var(--border)]" />
         </div>
         <GoogleSignInButton onError={setError} />
-        <p className="mt-5 text-center text-sm text-slate-500">
+        <p className="mt-5 text-center text-sm text-[var(--muted)]">
           Don&apos;t have an account?{" "}
-          <Link to="/register" className="font-semibold text-teal-600 hover:underline">
+          <Link to="/register" className="font-semibold text-[var(--accent)] hover:underline">
             Register
           </Link>
         </p>
@@ -114,19 +116,20 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="mb-6 flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white">
-            <Stethoscope className="h-5 w-5" />
-          </div>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[var(--bg)] px-4 py-10 text-[var(--ink)]">
+      <div className="mb-5">
+        <ThemeSwitcher />
+      </div>
+      <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 shadow-sm">
+        <div className="mb-6 flex items-center gap-3">
+          <img src={logoImg} alt="MediLens logo" className="h-10 w-10 rounded-xl object-cover shadow-sm" />
           <div>
-            <h1 className="text-xl font-bold">Create MediLens Account</h1>
-            <p className="text-xs text-slate-500">Private, user-isolated report storage</p>
+            <h1 className="font-display text-xl font-bold">Create Account</h1>
+            <p className="text-xs text-[var(--muted)]">Your private health record workspace</p>
           </div>
         </div>
         {error && (
-          <div className="mb-4 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+          <div className="mb-4 rounded-xl bg-rose-500/12 px-3 py-2 text-sm text-rose-600 dark:text-rose-400">
             {error}
           </div>
         )}
@@ -138,7 +141,7 @@ export const RegisterPage: React.FC = () => {
               minLength={2}
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
             />
           </div>
           <div>
@@ -148,7 +151,7 @@ export const RegisterPage: React.FC = () => {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
             />
           </div>
           <div>
@@ -159,7 +162,7 @@ export const RegisterPage: React.FC = () => {
               minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 text-sm focus:border-teal-500 focus:outline-none dark:border-slate-700"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
             />
           </div>
           <div>
@@ -167,7 +170,7 @@ export const RegisterPage: React.FC = () => {
             <select
               value={language}
               onChange={(e) => setLanguage(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
             >
               <option value="en">English</option>
               <option value="hi">Hindi (हिन्दी)</option>
@@ -176,20 +179,20 @@ export const RegisterPage: React.FC = () => {
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-lg bg-teal-600 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-60"
+            className="w-full rounded-xl bg-[var(--accent)] py-2.5 text-sm font-semibold text-[var(--accent-fg)] transition hover:bg-[var(--accent-hover)] disabled:opacity-60"
           >
             {busy ? "Creating account..." : "Create Account"}
           </button>
         </form>
         <div className="my-5 flex items-center gap-3">
-          <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
-          <span className="text-xs uppercase text-slate-400">or</span>
-          <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+          <div className="h-px flex-1 bg-[var(--border)]" />
+          <span className="text-xs uppercase text-[var(--muted)]">or</span>
+          <div className="h-px flex-1 bg-[var(--border)]" />
         </div>
         <GoogleSignInButton onError={setError} />
-        <p className="mt-5 text-center text-sm text-slate-500">
+        <p className="mt-5 text-center text-sm text-[var(--muted)]">
           Already registered?{" "}
-          <Link to="/login" className="font-semibold text-teal-600 hover:underline">
+          <Link to="/login" className="font-semibold text-[var(--accent)] hover:underline">
             Sign in
           </Link>
         </p>

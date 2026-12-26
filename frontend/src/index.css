@@ -1,8 +1,65 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* MediLens Unique Editorial Themes */
+:root,
+[data-theme="daylight"] {
+  --bg: #f8f7f3;
+  --surface: #ffffff;
+  --surface-alt: #f0eee7;
+  --ink: #152321;
+  --muted: #5b6a66;
+  --border: #dfdcd3;
+  --accent: #0f5c4d;
+  --accent-hover: #0a463b;
+  --accent-soft: #e3f0ec;
+  --accent-fg: #ffffff;
+  --highlight: #b4690e;
+  --sidebar-bg: #112420;
+  --sidebar-ink: #e8eeec;
+}
+
+[data-theme="obsidian"] {
+  --bg: #111615;
+  --surface: #18201e;
+  --surface-alt: #1f2a27;
+  --ink: #edf2f0;
+  --muted: #96a8a3;
+  --border: #2a3834;
+  --accent: #3fb69a;
+  --accent-hover: #2da186;
+  --accent-soft: #1a332d;
+  --accent-fg: #0b1614;
+  --highlight: #e3a857;
+  --sidebar-bg: #0c100f;
+  --sidebar-ink: #e4ebe9;
+}
+
+[data-theme="coastal"] {
+  --bg: #f1f5f7;
+  --surface: #ffffff;
+  --surface-alt: #e6edf1;
+  --ink: #10212b;
+  --muted: #526775;
+  --border: #d2dee5;
+  --accent: #1b5e73;
+  --accent-hover: #14495a;
+  --accent-soft: #e2eff3;
+  --accent-fg: #ffffff;
+  --highlight: #2a857d;
+  --sidebar-bg: #0f2732;
+  --sidebar-ink: #e6f0f4;
+}
+
 @layer base {
   body {
-    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, .font-display {
+    font-family: "Fraunces", "Georgia", serif;
   }
 }

@@ -1,5 +1,6 @@
-# Neon / Environment files
+# Neon / Vercel / Environment files
 .neon
+.vercel
 .env
 .env.local
 .env.*.local
@@ -32,3 +33,6 @@ experiments/artifacts/
 Thumbs.db
 .vscode/
 .idea/
+
+.vercel
+.env*

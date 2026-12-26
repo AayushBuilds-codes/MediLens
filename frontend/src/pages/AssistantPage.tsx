@@ -53,8 +53,8 @@ export const AssistantPage: React.FC = () => {
     <div className="flex h-[calc(100vh-11rem)] flex-col space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">MediLens AI Assistant</h1>
-          <p className="text-sm text-slate-500">Grounded RAG over your reports with page citations (English &amp; Hindi).</p>
+          <h1 className="font-display text-2xl font-bold tracking-tight">Health Record Guide</h1>
+          <p className="text-sm text-[var(--muted)]">Search and ask questions across your uploaded reports in English or Hindi, with source page references.</p>
         </div>
         <div className="flex items-center gap-2">
           <select

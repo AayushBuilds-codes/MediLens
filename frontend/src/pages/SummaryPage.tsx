@@ -47,9 +47,9 @@ export const SummaryPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Doctor Visit Summary</h1>
-        <p className="text-sm text-slate-500">
-          Generate an AI-assisted informational PDF summary for your next appointment (not a diagnosis).
+        <h1 className="font-display text-2xl font-bold tracking-tight">Doctor Visit Summary</h1>
+        <p className="text-sm text-[var(--muted)]">
+          Generate a clean, printable informational summary for your next appointment (not a diagnosis).
         </p>
       </div>
 
