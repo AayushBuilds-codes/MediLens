@@ -2,7 +2,7 @@
   "name": "MediLens — Personal Health Records",
   "short_name": "MediLens",
   "description": "Organize lab reports, track health trends, and prepare clear doctor visit summaries.",
-  "start_url": "/dashboard",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
