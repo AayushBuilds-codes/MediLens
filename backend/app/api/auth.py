@@ -251,6 +251,89 @@ def google_sign_in(
     )
 
 
+class FirebaseAuthRequest(BaseModel):
+    id_token: str
+
+
+@router.post("/firebase", response_model=TokenResponse)
+def firebase_sign_in(
+    payload: FirebaseAuthRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+) -> TokenResponse:
+    """Verify a Firebase Auth ID token (e.g., Sign in with Google) and issue MediLens JWT tokens."""
+    settings = get_settings()
+    if not settings.FIREBASE_WEB_API_KEY:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Firebase Auth is not configured on the server. Set FIREBASE_WEB_API_KEY.",
+        )
+
+    try:
+        resp = httpx.post(
+            "https://identitytoolkit.googleapis.com/v1/accounts:lookup",
+            headers={"X-Goog-Api-Key": settings.FIREBASE_WEB_API_KEY},
+            json={"idToken": payload.id_token},
+            timeout=10.0,
+        )
+    except Exception:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Unable to reach Firebase token verification service.",
+        )
+
+    if resp.status_code != 200:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or expired Firebase ID token.",
+        )
+
+    users = resp.json().get("users") or []
+    if not users:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Firebase user not found.")
+
+    fb_user = users[0]
+    if not fb_user.get("emailVerified"):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Google account email is not verified.")
+
+    email = (fb_user.get("email") or "").lower().strip()
+    if not email:
+        raise HTTPException(status_code=400, detail="Firebase token did not include an email.")
+
+    user = db.execute(select(User).where(User.email == email)).scalar_one_or_none()
+    if user is None:
+        full_name = (fb_user.get("displayName") or email.split("@")[0]).strip()[:150]
+        user = User(
+            email=email,
+            full_name=full_name,
+            hashed_password=hash_password(secrets.token_urlsafe(32)),
+            preferred_language="en",
+        )
+        db.add(user)
+        db.flush()
+
+    if not user.is_active:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Account is disabled.")
+
+    access_token, expires_at = create_access_token(str(user.id), user.token_version)
+    refresh_token, _ = create_refresh_token(str(user.id), user.token_version)
+    log_audit_event(
+        db,
+        action="auth.firebase_google_login",
+        user_id=user.id,
+        resource_type="user",
+        resource_id=str(user.id),
+        ip_address=_client_ip(request),
+    )
+    db.commit()
+
+    return TokenResponse(
+        access_token=access_token,
+        refresh_token=refresh_token,
+        expires_at=expires_at,
+    )
+
+
 @router.get("/profile", response_model=UserProfileResponse)
 def get_profile(current_user: User = Depends(get_current_user)) -> User:
     return current_user

@@ -66,8 +66,10 @@ class Settings(BaseSettings):
     LOCAL_STORAGE_PATH: str = str(ROOT_DIR / "storage")
     MAX_UPLOAD_SIZE_MB: int = 20
 
-    # Google OAuth Sign-In (optional)
+    # Google / Firebase OAuth Sign-In (optional)
     GOOGLE_CLIENT_ID: str = ""
+    FIREBASE_PROJECT_ID: str = ""
+    FIREBASE_WEB_API_KEY: str = ""
 
     # Rate Limiting
     RATE_LIMIT_REQUESTS_PER_MINUTE: int = 60
