@@ -1,0 +1,164 @@
+[
+  {
+    "document_id": "syn_cbc_001",
+    "patient_group_id": "pg_01",
+    "category": "CBC",
+    "lab_name": "Sunrise Synthetic Diagnostics",
+    "report_date": "2026-01-12",
+    "text": "SUNRISE SYNTHETIC DIAGNOSTICS\nDate: 2026-01-12\nComplete Blood Count (CBC)\nHemoglobin 13.8 g/dL 13.0 - 17.0\nWBC Count 6.4 10^3/uL 4.0 - 11.0\nRBC Count 4.7 million/uL 4.5 - 5.9\nPlatelet Count 248 10^3/uL 150 - 450\nHematocrit 41.2 % 38.0 - 50.0",
+    "entities": [
+      {"test_name": "Hemoglobin", "value": "13.8", "unit": "g/dL", "reference_range": "13.0 - 17.0"},
+      {"test_name": "WBC Count", "value": "6.4", "unit": "10^3/uL", "reference_range": "4.0 - 11.0"},
+      {"test_name": "RBC Count", "value": "4.7", "unit": "million/uL", "reference_range": "4.5 - 5.9"},
+      {"test_name": "Platelet Count", "value": "248", "unit": "10^3/uL", "reference_range": "150 - 450"},
+      {"test_name": "Hematocrit", "value": "41.2", "unit": "%", "reference_range": "38.0 - 50.0"}
+    ]
+  },
+  {
+    "document_id": "syn_cbc_002",
+    "patient_group_id": "pg_01",
+    "category": "CBC",
+    "lab_name": "Sunrise Synthetic Diagnostics",
+    "report_date": "2026-03-18",
+    "text": "SUNRISE SYNTHETIC DIAGNOSTICS\nReport Date: 2026-03-18\nComplete Blood Count\nHemoglobin 11.4 g/dL 13.0 - 17.0\nWBC Count 12.1 10^3/uL 4.0 - 11.0\nPlatelet Count 210 10^3/uL 150 - 450\nMCV 79.5 fL 80.0 - 100.0",
+    "entities": [
+      {"test_name": "Hemoglobin", "value": "11.4", "unit": "g/dL", "reference_range": "13.0 - 17.0"},
+      {"test_name": "WBC Count", "value": "12.1", "unit": "10^3/uL", "reference_range": "4.0 - 11.0"},
+      {"test_name": "Platelet Count", "value": "210", "unit": "10^3/uL", "reference_range": "150 - 450"},
+      {"test_name": "MCV", "value": "79.5", "unit": "fL", "reference_range": "80.0 - 100.0"}
+    ]
+  },
+  {
+    "document_id": "syn_glu_001",
+    "patient_group_id": "pg_02",
+    "category": "Blood Glucose",
+    "lab_name": "Metro Synthetic Lab",
+    "report_date": "2026-02-05",
+    "text": "METRO SYNTHETIC LAB\nDate: 2026-02-05\nBlood Glucose Panel\nFasting Glucose 112 mg/dL 70 - 99\nHbA1c 5.9 % 4.0 - 5.6\nPostprandial Glucose 148 mg/dL 70 - 140",
+    "entities": [
+      {"test_name": "Fasting Glucose", "value": "112", "unit": "mg/dL", "reference_range": "70 - 99"},
+      {"test_name": "HbA1c", "value": "5.9", "unit": "%", "reference_range": "4.0 - 5.6"},
+      {"test_name": "Postprandial Glucose", "value": "148", "unit": "mg/dL", "reference_range": "70 - 140"}
+    ]
+  },
+  {
+    "document_id": "syn_lip_001",
+    "patient_group_id": "pg_03",
+    "category": "Lipid Profile",
+    "lab_name": "Apex Demo Pathology",
+    "report_date": "2026-02-20",
+    "text": "APEX DEMO PATHOLOGY\nDate: 2026-02-20\nLipid Profile\nTotal Cholesterol 214 mg/dL 125 - 200\nHDL Cholesterol 48 mg/dL 40 - 60\nLDL Cholesterol 136 mg/dL 0 - 100\nTriglycerides 150 mg/dL 0 - 150",
+    "entities": [
+      {"test_name": "Total Cholesterol", "value": "214", "unit": "mg/dL", "reference_range": "125 - 200"},
+      {"test_name": "HDL Cholesterol", "value": "48", "unit": "mg/dL", "reference_range": "40 - 60"},
+      {"test_name": "LDL Cholesterol", "value": "136", "unit": "mg/dL", "reference_range": "0 - 100"},
+      {"test_name": "Triglycerides", "value": "150", "unit": "mg/dL", "reference_range": "0 - 150"}
+    ]
+  },
+  {
+    "document_id": "syn_thy_001",
+    "patient_group_id": "pg_04",
+    "category": "Thyroid Profile",
+    "lab_name": "ClearView Synthetic Lab",
+    "report_date": "2026-03-01",
+    "text": "CLEARVIEW SYNTHETIC LAB\nDate: 2026-03-01\nThyroid Profile\nTSH 2.4 uIU/mL 0.4 - 4.0\nFree T4 1.2 ng/dL 0.8 - 1.8\nFree T3 3.1 pg/mL 2.3 - 4.2",
+    "entities": [
+      {"test_name": "TSH", "value": "2.4", "unit": "uIU/mL", "reference_range": "0.4 - 4.0"},
+      {"test_name": "Free T4", "value": "1.2", "unit": "ng/dL", "reference_range": "0.8 - 1.8"},
+      {"test_name": "Free T3", "value": "3.1", "unit": "pg/mL", "reference_range": "2.3 - 4.2"}
+    ]
+  },
+  {
+    "document_id": "syn_lft_001",
+    "patient_group_id": "pg_05",
+    "category": "Liver Function Test",
+    "lab_name": "Nova Synthetic Diagnostics",
+    "report_date": "2026-03-10",
+    "text": "NOVA SYNTHETIC DIAGNOSTICS\nDate: 2026-03-10\nLiver Function Test (LFT)\nTotal Bilirubin 0.9 mg/dL 0.1 - 1.2\nALT 46 U/L 7 - 56\nAST 31 U/L 10 - 40\nAlkaline Phosphatase 88 U/L 44 - 147\nAlbumin 4.2 g/dL 3.5 - 5.0",
+    "entities": [
+      {"test_name": "Total Bilirubin", "value": "0.9", "unit": "mg/dL", "reference_range": "0.1 - 1.2"},
+      {"test_name": "ALT", "value": "46", "unit": "U/L", "reference_range": "7 - 56"},
+      {"test_name": "AST", "value": "31", "unit": "U/L", "reference_range": "10 - 40"},
+      {"test_name": "Alkaline Phosphatase", "value": "88", "unit": "U/L", "reference_range": "44 - 147"},
+      {"test_name": "Albumin", "value": "4.2", "unit": "g/dL", "reference_range": "3.5 - 5.0"}
+    ]
+  },
+  {
+    "document_id": "syn_kft_001",
+    "patient_group_id": "pg_06",
+    "category": "Kidney Function Test",
+    "lab_name": "Nova Synthetic Diagnostics",
+    "report_date": "2026-04-02",
+    "text": "NOVA SYNTHETIC DIAGNOSTICS\nDate: 2026-04-02\nKidney Function Test (KFT)\nCreatinine 0.95 mg/dL 0.7 - 1.3\nBlood Urea Nitrogen 14 mg/dL 7 - 20\nUric Acid 7.6 mg/dL 3.5 - 7.2\neGFR 92 mL/min 60 - 120",
+    "entities": [
+      {"test_name": "Creatinine", "value": "0.95", "unit": "mg/dL", "reference_range": "0.7 - 1.3"},
+      {"test_name": "Blood Urea Nitrogen", "value": "14", "unit": "mg/dL", "reference_range": "7 - 20"},
+      {"test_name": "Uric Acid", "value": "7.6", "unit": "mg/dL", "reference_range": "3.5 - 7.2"},
+      {"test_name": "eGFR", "value": "92", "unit": "mL/min", "reference_range": "60 - 120"}
+    ]
+  },
+  {
+    "document_id": "syn_vit_001",
+    "patient_group_id": "pg_07",
+    "category": "Vitamin Profile",
+    "lab_name": "Metro Synthetic Lab",
+    "report_date": "2026-04-15",
+    "text": "METRO SYNTHETIC LAB\nDate: 2026-04-15\nVitamin Profile\nVitamin D 18.5 ng/mL 30 - 100\nVitamin B12 310 pg/mL 200 - 900\nFerritin 45 ng/mL 30 - 400",
+    "entities": [
+      {"test_name": "Vitamin D", "value": "18.5", "unit": "ng/mL", "reference_range": "30 - 100"},
+      {"test_name": "Vitamin B12", "value": "310", "unit": "pg/mL", "reference_range": "200 - 900"},
+      {"test_name": "Ferritin", "value": "45", "unit": "ng/mL", "reference_range": "30 - 400"}
+    ]
+  },
+  {
+    "document_id": "syn_glu_002",
+    "patient_group_id": "pg_08",
+    "category": "Blood Glucose",
+    "lab_name": "Apex Demo Pathology",
+    "report_date": "2026-05-09",
+    "text": "APEX DEMO PATHOLOGY\nDate: 2026-05-09\nBlood Glucose\nFasting Glucose 5.4 mmol/L 3.9 - 5.5\nHbA1c 5.2 % 4.0 - 5.6",
+    "entities": [
+      {"test_name": "Fasting Glucose", "value": "5.4", "unit": "mmol/L", "reference_range": "3.9 - 5.5"},
+      {"test_name": "HbA1c", "value": "5.2", "unit": "%", "reference_range": "4.0 - 5.6"}
+    ]
+  },
+  {
+    "document_id": "syn_cbc_003",
+    "patient_group_id": "pg_09",
+    "category": "CBC",
+    "lab_name": "ClearView Synthetic Lab",
+    "report_date": "2026-05-22",
+    "text": "CLEARVIEW SYNTHETIC LAB\nDate: 2026-05-22\nComplete Blood Count (CBC)\nHemoglobin 15.1 g/dL 13.0 - 17.0\nWBC Count 7.8 10^3/uL 4.0 - 11.0\nPlatelet Count 305 10^3/uL 150 - 450",
+    "entities": [
+      {"test_name": "Hemoglobin", "value": "15.1", "unit": "g/dL", "reference_range": "13.0 - 17.0"},
+      {"test_name": "WBC Count", "value": "7.8", "unit": "10^3/uL", "reference_range": "4.0 - 11.0"},
+      {"test_name": "Platelet Count", "value": "305", "unit": "10^3/uL", "reference_range": "150 - 450"}
+    ]
+  },
+  {
+    "document_id": "syn_lip_002",
+    "patient_group_id": "pg_10",
+    "category": "Lipid Profile",
+    "lab_name": "Sunrise Synthetic Diagnostics",
+    "report_date": "2026-06-03",
+    "text": "SUNRISE SYNTHETIC DIAGNOSTICS\nDate: 2026-06-03\nLipid Profile\nTotal Cholesterol 182 mg/dL 125 - 200\nHDL Cholesterol 56 mg/dL 40 - 60\nLDL Cholesterol 98 mg/dL 0 - 100\nTriglycerides 122 mg/dL 0 - 150",
+    "entities": [
+      {"test_name": "Total Cholesterol", "value": "182", "unit": "mg/dL", "reference_range": "125 - 200"},
+      {"test_name": "HDL Cholesterol", "value": "56", "unit": "mg/dL", "reference_range": "40 - 60"},
+      {"test_name": "LDL Cholesterol", "value": "98", "unit": "mg/dL", "reference_range": "0 - 100"},
+      {"test_name": "Triglycerides", "value": "122", "unit": "mg/dL", "reference_range": "0 - 150"}
+    ]
+  },
+  {
+    "document_id": "syn_thy_002",
+    "patient_group_id": "pg_11",
+    "category": "Thyroid Profile",
+    "lab_name": "Metro Synthetic Lab",
+    "report_date": "2026-06-14",
+    "text": "METRO SYNTHETIC LAB\nDate: 2026-06-14\nThyroid Profile\nTSH 6.2 uIU/mL 0.4 - 4.0\nFree T4 0.7 ng/dL 0.8 - 1.8",
+    "entities": [
+      {"test_name": "TSH", "value": "6.2", "unit": "uIU/mL", "reference_range": "0.4 - 4.0"},
+      {"test_name": "Free T4", "value": "0.7", "unit": "ng/dL", "reference_range": "0.8 - 1.8"}
+    ]
+  }
+]

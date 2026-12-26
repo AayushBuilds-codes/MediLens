@@ -1,0 +1,31 @@
+# MediLens Backend - Week 1 Foundation Dependencies
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+email-validator>=2.2.0
+
+# Database & Migrations (Neon Serverless PostgreSQL + pgvector)
+sqlalchemy>=2.0.35
+alembic>=1.14.0
+psycopg[binary]>=3.2.3
+pgvector>=0.3.6
+
+# Security & Auth
+PyJWT>=2.9.0
+bcrypt>=4.2.0
+python-dotenv>=1.0.1
+
+# File Upload & Async IO
+python-multipart>=0.0.12
+aiofiles>=24.1.0
+
+# Image Preprocessing & Document Conversion
+pillow>=11.0.0
+opencv-python-headless>=4.10.0.84
+numpy>=2.1.0
+PyMuPDF>=1.24.14
+
+# Testing
+pytest>=8.3.0
+httpx>=0.27.2
