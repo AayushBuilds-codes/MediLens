@@ -1,6 +1,8 @@
-# Neon / Vercel / Environment files
+# Neon / Vercel / Firebase / Environment files
 .neon
 .vercel
+.firebase
+firebase-debug.log
 .env
 .env.local
 .env.*.local
