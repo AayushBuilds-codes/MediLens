@@ -4,7 +4,6 @@ import {
   Activity,
   ArrowRight,
   BookOpenCheck,
-  Download,
   FileCheck2,
   FileText,
   Languages,
@@ -14,9 +13,9 @@ import {
 } from "lucide-react";
 import heroBg from "../assets/medilens-hero-bg.jpg";
 import logoImg from "../assets/medilens-logo.jpg";
+import { InstallAppButton } from "../components/InstallAppButton";
 import { ThemeSwitcher } from "../components/ThemeSwitcher";
 import { useAuth } from "../context/AuthContext";
-import { useInstallPWA } from "../hooks/useInstallPWA";
 
 const features = [
   {
@@ -61,7 +60,6 @@ const steps = [
 
 export const LandingPage: React.FC = () => {
   const { user } = useAuth();
-  const { canInstall, promptInstall } = useInstallPWA();
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
@@ -84,15 +82,9 @@ export const LandingPage: React.FC = () => {
             <div className="sm:hidden">
               <ThemeSwitcher compact />
             </div>
-            {canInstall && (
-              <button
-                onClick={promptInstall}
-                className="hidden items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-alt)] md:inline-flex"
-              >
-                <Download className="h-3.5 w-3.5 text-[var(--accent)]" />
-                Install App
-              </button>
-            )}
+            <InstallAppButton
+              className="hidden items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-alt)] md:inline-flex"
+            />
             {user ? (
               <Link
                 to="/dashboard"
@@ -169,15 +161,9 @@ export const LandingPage: React.FC = () => {
               >
                 Sign In
               </Link>
-              {canInstall && (
-                <button
-                  onClick={promptInstall}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
-                >
-                  <Download className="h-4 w-4" />
-                  Install App
-                </button>
-              )}
+              <InstallAppButton
+                className="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+              />
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-5 text-xs font-medium text-white/80">
@@ -257,15 +243,9 @@ export const LandingPage: React.FC = () => {
             >
               Get Started Free
             </Link>
-            {canInstall && (
-              <button
-                onClick={promptInstall}
-                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] px-6 py-2.5 text-sm font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-alt)]"
-              >
-                <Download className="h-4 w-4 text-[var(--accent)]" />
-                Install App
-              </button>
-            )}
+            <InstallAppButton
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] px-6 py-2.5 text-sm font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-alt)]"
+            />
           </div>
         </section>
       </main>
