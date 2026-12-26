@@ -16,8 +16,14 @@ import { PrivacyPage, ProfilePage } from "./pages/SettingsPages";
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, loading } = useAuth();
-  if (loading) return <div className="p-8 text-center text-sm text-slate-500">Loading...</div>;
+  if (loading) return <div className="p-8 text-center text-sm text-[var(--muted)]">Loading...</div>;
   return user ? <>{children}</> : <Navigate to="/login" replace />;
+};
+
+const PublicOnlyRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { user, loading } = useAuth();
+  if (loading) return <div className="p-8 text-center text-sm text-[var(--muted)]">Loading...</div>;
+  return user ? <Navigate to="/dashboard" replace /> : <>{children}</>;
 };
 
 export const App: React.FC = () => {
@@ -27,8 +33,8 @@ export const App: React.FC = () => {
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<LandingPage />} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/login" element={<PublicOnlyRoute><LoginPage /></PublicOnlyRoute>} />
+            <Route path="/register" element={<PublicOnlyRoute><RegisterPage /></PublicOnlyRoute>} />
 
             <Route
               element={

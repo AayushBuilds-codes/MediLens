@@ -15,6 +15,7 @@ import {
 import heroBg from "../assets/medilens-hero-bg.jpg";
 import logoImg from "../assets/medilens-logo.jpg";
 import { ThemeSwitcher } from "../components/ThemeSwitcher";
+import { useAuth } from "../context/AuthContext";
 import { useInstallPWA } from "../hooks/useInstallPWA";
 
 const features = [
@@ -59,6 +60,7 @@ const steps = [
 ];
 
 export const LandingPage: React.FC = () => {
+  const { user } = useAuth();
   const { canInstall, promptInstall } = useInstallPWA();
 
   return (
@@ -91,19 +93,31 @@ export const LandingPage: React.FC = () => {
                 Install App
               </button>
             )}
-            <Link
-              to="/login"
-              className="hidden rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--ink)] transition hover:bg-[var(--surface-alt)] sm:inline-block"
-            >
-              Sign in
-            </Link>
-            <Link
-              to="/register"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-sm font-semibold text-[var(--accent-fg)] shadow-sm transition hover:bg-[var(--accent-hover)] sm:px-4"
-            >
-              <span>Start</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+            {user ? (
+              <Link
+                to="/dashboard"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-sm font-semibold text-[var(--accent-fg)] shadow-sm transition hover:bg-[var(--accent-hover)] sm:px-4"
+              >
+                <span>Open Dashboard</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="hidden rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--ink)] transition hover:bg-[var(--surface-alt)] sm:inline-block"
+                >
+                  Sign in
+                </Link>
+                <Link
+                  to="/register"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-sm font-semibold text-[var(--accent-fg)] shadow-sm transition hover:bg-[var(--accent-hover)] sm:px-4"
+                >
+                  <span>Start</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </header>
